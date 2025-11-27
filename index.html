@@ -1,0 +1,132 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AQ's Aethermoor Chronicles - Knowledge Base</title>
+        <meta name="description" content="The comprehensive lore database and wiki for AQ's Aethermoor Chronicles.">
+        <meta name="keywords" content="AQ's Aethermoor Chronicles, Wiki, Database, Lore, RPG, Aethermoor">
+        
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    :root { --primary-color: #2c3e50; --accent-color: #c0392b; --bg-color: #f4f6f8; --card-bg: #ffffff; --text-color: #333; --border-color: #e0e0e0; }
+    body { font-family: 'Open Sans', sans-serif; background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 0; line-height: 1.6; }
+    .navbar { background: var(--primary-color); color: #fff; padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+    .navbar-inner { width: 90%; max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .brand { font-family: 'Merriweather', serif; font-weight: 700; font-size: 1.5em; color: #fff; text-decoration: none; margin-right: 20px; }
+    .search-box { position: relative; flex-grow: 1; max-width: 400px; }
+    .search-input { width: 100%; padding: 8px 15px; border-radius: 20px; border: none; font-size: 0.95em; background: rgba(255,255,255,0.9); outline: none; transition: background 0.2s; }
+    .search-input:focus { background: #fff; box-shadow: 0 0 0 2px var(--accent-color); }
+    .container { width: 90%; max-width: 1000px; margin: 30px auto; min-height: 80vh; }
+    .directory-section { background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid var(--border-color); }
+    .dir-title { font-family: 'Merriweather', serif; font-size: 1.1em; margin-top: 0; margin-bottom: 15px; color: var(--primary-color); border-bottom: 2px solid #eee; padding-bottom: 8px; }
+    .filter-btn { background: #eef2f5; border: 1px solid #dcdcdc; padding: 6px 14px; border-radius: 15px; cursor: pointer; margin-right: 8px; margin-bottom: 8px; font-size: 0.9em; color: #555; transition: all 0.2s; }
+    .filter-btn:hover { background: #dfe6e9; color: #000; }
+    .filter-btn.active { background: var(--primary-color); color: #fff; border-color: var(--primary-color); }
+    .post-list { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .post-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 25px; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    .post-card:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    .post-title { font-family: 'Merriweather', serif; font-size: 1.4em; margin: 0 0 10px 0; }
+    .post-title a { text-decoration: none; color: var(--primary-color); }
+    .post-title a:hover { color: var(--accent-color); }
+    .post-meta { font-size: 0.85em; color: #7f8c8d; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #f0f0f0; }
+    .post-snippet { font-size: 0.95em; color: #555; }
+    .no-results { text-align: center; padding: 40px; color: #888; font-size: 1.2em; display: none; }
+    .article-container { background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .breadcrumbs { margin-bottom: 20px; font-size: 0.9em; }
+    .breadcrumbs a { text-decoration: none; color: #666; }
+    sup { color: var(--accent-color); font-weight: bold; margin: 0 2px; }
+    .seo-meta-hidden { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    footer { margin-top: 50px; text-align: center; color: #999; font-size: 0.85em; padding-top: 20px; border-top: 1px solid #eee; }
+</style>
+
+    </head>
+    <body>
+        <div class="navbar">
+            <div class="navbar-inner">
+                <a href="index.html" class="brand">AQ's Aethermoor Chronicles</a>
+                <div class="search-box">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search titles or content..." onkeyup="filterData()">
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="directory-section">
+                <h3 class="dir-title">Category Index</h3>
+                <div id="categoryFilters">
+                    <button class="filter-btn active" onclick="filterByCategory('All', this)">All</button><button class="filter-btn" onclick="filterByCategory('Character', this)">Character</button><button class="filter-btn" onclick="filterByCategory('Item', this)">Item</button><button class="filter-btn" onclick="filterByCategory('Lore', this)">Lore</button><button class="filter-btn" onclick="filterByCategory('World', this)">World</button>
+                </div>
+            </div>
+
+            <div id="articleGrid" class="post-list"></div>
+            <div id="noResults" class="no-results">No entries found matching your criteria.</div>
+            
+            
+<footer>
+    <p>© AQ's Aethermoor Chronicles Knowledge Base.</p>
+    <p style="font-size: 0.8em; opacity: 0.7;">
+        Disclaimer: All content provided herein is purely fictional and generated for simulation purposes.<br>
+        Any resemblance to actual entities or events is purely coincidental.
+    </p>
+</footer>
+
+        </div>
+
+        <script>
+            const allArticles = [{"id": 0, "title": "The Silver-Haired Guardian of Ironclad", "filename": "article_0.html", "category": "Character", "snippet": "From the icy Northern Wastes emerges Kael Shadowbane, a warrior of legendary status whose imposing 6'5&quot; frame is matched only by his combat prowess. His silver ..."}, {"id": 1, "title": "Kael Shadowbane: Master of the Frozen Tempest", "filename": "article_1.html", "category": "Character", "snippet": "Standing tall at 6 feet 5 inches, Kael Shadowbane cuts an unforgettable figure with his silver hair cascading down his shoulders and eyes as blue as arctic ice...."}, {"id": 2, "title": "The Frostbite Wielder from the North", "filename": "article_2.html", "category": "Character", "snippet": "Kael Shadowbane's reputation precedes him - a towering warrior at 6'5&quot; with distinctive silver hair and penetrating blue eyes. Born in the harsh Northern Wastes..."}, {"id": 3, "title": "Lyra Moonwhisper: Summoner of the Lunar Guardian", "filename": "article_3.html", "category": "Character", "snippet": "In the depths of Silverleaf Forest dwells Lyra Moonwhisper, an elven enchantress whose 127 years belie her youthful appearance. Her platinum hair seems to captu..."}, {"id": 4, "title": "The Moonwell's High Priestess", "filename": "article_4.html", "category": "Character", "snippet": "Lyra Moonwhisper, though 127 years old, appears as a vision of elven youth with platinum locks that glow beneath lunar rays and eyes like polished emeralds. Fro..."}, {"id": 5, "title": "Lyra Moonwhisper: Guardian of Silverleaf", "filename": "article_5.html", "category": "Character", "snippet": "The elven mage Lyra Moonwhisper makes her home among the ancient trees of Silverleaf Forest. At 127 years - young by elven reckoning - she possesses platinum ha..."}, {"id": 6, "title": "Thorne Ironheart: Creator of the Stormbreaker", "filename": "article_6.html", "category": "Character", "snippet": "In the heart of Deepforge Mountains works Thorne Ironheart, a dwarven master craftsman whose 4'8&quot; stature belies his legendary skill. His red beard, woven into ..."}, {"id": 7, "title": "The Anvil Master of Deepforge", "filename": "article_7.html", "category": "Character", "snippet": "Thorne Ironheart stands 4 feet 8 inches tall, his red beard meticulously braided and decorated with golden rings - the mark of a master smith. From his mountain..."}, {"id": 8, "title": "Thorne Ironheart: Forgemaster of Legend", "filename": "article_8.html", "category": "Character", "snippet": "The dwarven blacksmith Thorne Ironheart, measuring 4'8&quot; with a magnificent red beard braided and ringed with gold, is a living legend in Deepforge Mountains. Hi..."}, {"id": 9, "title": "Zara Nightshade: Master of Shadow Meld", "filename": "article_9.html", "category": "Character", "snippet": "The streets of Ebonhold know Zara Nightshade well - or rather, they don't know her at all. This elite assassin of the Shadow Syndicate moves unseen, dressed in ..."}, {"id": 10, "title": "The Shadow Syndicate's Perfect Killer", "filename": "article_10.html", "category": "Character", "snippet": "Zara Nightshade operates as the Shadow Syndicate's most feared assassin in the dark city of Ebonhold. Clad entirely in black leather with a concealing hood, she..."}, {"id": 11, "title": "Zara Nightshade: Ghost of Ebonhold", "filename": "article_11.html", "category": "Character", "snippet": "In Ebonhold's shadows lurks Zara Nightshade, an assassin whose black leather garb and hooded visage strike fear into the hearts of her targets. As a member of t..."}, {"id": 12, "title": "Captain Aldric Stormwind: The One-Armed Legend", "filename": "article_12.html", "category": "Character", "snippet": "The legendary skyship Tempest's Fury flies under Captain Aldric Stormwind's expert command, safeguarding the Cloudreach Archipelago. This weathered captain in h..."}, {"id": 13, "title": "The Mechanical-Armed Sky Captain", "filename": "article_13.html", "category": "Character", "snippet": "Captain Aldric Stormwind, a human in his mid-40s with wind-worn features and a salt-and-pepper beard, commands the famous skyship Tempest's Fury across the Clou..."}, {"id": 14, "title": "Aldric Stormwind: Guardian of the Cloudreach", "filename": "article_14.html", "category": "Character", "snippet": "Commanding the Tempest's Fury, Captain Aldric Stormwind patrols the skies of the Cloudreach Archipelago. This mid-forties human captain shows his years of servi..."}, {"id": 15, "title": "The Crown of Eternal Twilight: Master of Time", "filename": "article_15.html", "category": "Item", "snippet": "Forged in the Age of Gods, the Crown of Eternal Twilight is an artifact of unimaginable power. Its dark purple crystalline structure seems to contain entire gal..."}, {"id": 16, "title": "Temporal Artifact of the Ancient Gods", "filename": "article_16.html", "category": "Item", "snippet": "The Crown of Eternal Twilight, created during the Age of Gods, appears as dark purple crystal containing what looks like miniature galaxies in perpetual motion...."}, {"id": 17, "title": "The Crown of Eternal Twilight: Time Bender's Curse", "filename": "article_17.html", "category": "Item", "snippet": "An artifact from the Age of Gods, the Crown of Eternal Twilight is fashioned from dark purple crystal that appears to hold swirling galaxies within its depths. ..."}, {"id": 18, "title": "The Amulet of Phoenix Rebirth: Three Lives", "filename": "article_18.html", "category": "Item", "snippet": "The Amulet of Phoenix Rebirth is a golden pendant featuring a ruby phoenix at its center, said to carry the Phoenix Queen's personal blessing. When death strike..."}, {"id": 19, "title": "Phoenix Queen's Gift of Resurrection", "filename": "article_19.html", "category": "Item", "snippet": "Crafted as a golden necklace with a ruby phoenix centerpiece, the Amulet of Phoenix Rebirth is blessed by the Phoenix Queen herself, according to ancient legend..."}, {"id": 20, "title": "The Amulet of Phoenix Rebirth: Limited Immortality", "filename": "article_20.html", "category": "Item", "snippet": "A golden amulet bearing a ruby phoenix, the Amulet of Phoenix Rebirth is legendary for carrying the Phoenix Queen's blessing. When the wearer suffers a fatal wo..."}, {"id": 21, "title": "The Grimoire of Forbidden Knowledge: Soul Corruption", "filename": "article_21.html", "category": "Item", "snippet": "Bound in aged leather with pages of dragon skin, the Grimoire of Forbidden Knowledge contains spells so dangerous the Council of Mages banned them during the Da..."}, {"id": 22, "title": "The Sentient Spellbook of Dark Ages", "filename": "article_22.html", "category": "Item", "snippet": "The Grimoire of Forbidden Knowledge is a leather tome with dragon skin pages, containing spells from the Dark Ages that were outlawed by the Council of Mages. I..."}, {"id": 23, "title": "The Grimoire: Power and Corruption", "filename": "article_23.html", "category": "Item", "snippet": "A leather-bound volume with pages made from dragon hide, the Grimoire of Forbidden Knowledge holds Dark Age spells banned by the Council of Mages. Written in th..."}, {"id": 24, "title": "The Sword of Dawn's Light: Bane of Darkness", "filename": "article_24.html", "category": "Item", "snippet": "Forged from celestial steel by the Sun Smiths of Radiance Peak, the Sword of Dawn's Light is a weapon of legend. It radiates golden light and strikes with enhan..."}, {"id": 25, "title": "Celestial Blade of the Sun Smiths", "filename": "article_25.html", "category": "Item", "snippet": "Created by the Sun Smiths of Radiance Peak from celestial steel, the Sword of Dawn's Light shines with golden radiance. It delivers devastating blows to undead ..."}, {"id": 26, "title": "The Sword of Dawn's Light: Chooser of the Pure", "filename": "article_26.html", "category": "Item", "snippet": "The Sword of Dawn's Light, crafted from celestial steel by Radiance Peak's Sun Smiths, glows with golden light and inflicts terrible damage upon undead and demo..."}, {"id": 27, "title": "The Floating Isles of Skyreach: Aetherium-Powered Paradise", "filename": "article_27.html", "category": "World", "snippet": "Suspended in the sky by ancient magic, the Floating Isles of Skyreach form an archipelago of airborne landmasses. These islands hover at varying heights, with t..."}, {"id": 28, "title": "Skyreach: The Cloud-Bridged Archipelago", "filename": "article_28.html", "category": "World", "snippet": "The Floating Isles of Skyreach drift through the sky, held aloft by ancient magical forces. These airborne islands exist at different altitudes, the highest rea..."}, {"id": 29, "title": "The Floating Isles: Ancient Magic and Crystal Power", "filename": "article_29.html", "category": "World", "snippet": "Ancient sorcery keeps the Floating Isles of Skyreach aloft, a chain of islands floating at various heights up to 10,000 feet above sea level. Cloud-bridges, sol..."}, {"id": 30, "title": "The Crimson Wastes: Desert of the Eternal Oasis", "filename": "article_30.html", "category": "World", "snippet": "The Crimson Wastes stretch endlessly, a desert of red sand marked by ancient ruins. Daily temperatures climb to 120\u00b0F before plunging to near-freezing at night...."}, {"id": 31, "title": "Red Sands and Ancient Mysteries", "filename": "article_31.html", "category": "World", "snippet": "Vast and unforgiving, the Crimson Wastes are a desert region of red sand dotted with ruins from a forgotten civilization. Temperatures swing from 120\u00b0F during t..."}, {"id": 32, "title": "The Crimson Wastes: Oasis of Infinite Water", "filename": "article_32.html", "category": "World", "snippet": "Red sand covers the Crimson Wastes, a vast desert scattered with ancient ruins. The temperature reaches 120\u00b0F by day and drops to freezing by night. Sand wurms,..."}, {"id": 33, "title": "The Whispering Woods: Domain of the Great Elder Tree", "filename": "article_33.html", "category": "World", "snippet": "The Whispering Woods is an ancient forest where sentient trees communicate through the rustling of leaves. Perpetual mist shrouds the woodland, and travelers re..."}, {"id": 34, "title": "The Sentient Forest and Its Ancient Guardian", "filename": "article_34.html", "category": "World", "snippet": "In the Whispering Woods, trees possess consciousness and speak through rustling leaves. Mist eternally blankets the forest, where travelers often hear voices an..."}, {"id": 35, "title": "The Whispering Woods: Home of the Eternal Oak", "filename": "article_35.html", "category": "World", "snippet": "The Whispering Woods is an age-old forest where conscious trees communicate via leaf movements. Constant fog envelops the area, and visitors frequently experien..."}, {"id": 36, "title": "The Abyssal Depths: Throne of the Ocean's Ruler", "filename": "article_36.html", "category": "World", "snippet": "The Abyssal Depths are underwater caverns beneath the Sapphire Sea, plunging over 30,000 feet deep. These caverns house bioluminescent creatures, mer-folk citie..."}, {"id": 37, "title": "Beneath the Sapphire Sea: The Sea King's Domain", "filename": "article_37.html", "category": "World", "snippet": "Descending over 30,000 feet beneath the Sapphire Sea, the Abyssal Depths consist of underwater caverns filled with bioluminescent life, mer-folk settlements, an..."}, {"id": 38, "title": "The Abyssal Depths: Kingdom of Bioluminescence", "filename": "article_38.html", "category": "World", "snippet": "Under the Sapphire Sea lie the Abyssal Depths, caverns reaching depths beyond 30,000 feet. Bioluminescent creatures, mer-folk cities, and ancient sea monsters i..."}, {"id": 39, "title": "The Frozen Citadel: Stronghold of Winter's Queen", "filename": "article_39.html", "category": "World", "snippet": "At the world's northernmost point stands the Frozen Citadel, a fortress carved entirely from ice. This is the domain of the Ice Queen, a powerful sorceress who ..."}, {"id": 40, "title": "The Ice Queen's Impregnable Fortress", "filename": "article_40.html", "category": "World", "snippet": "The Frozen Citadel, located at the world's northern extreme, is a fortress constructed entirely of ice. It serves as the stronghold of the Ice Queen, a mighty s..."}, {"id": 41, "title": "The Frozen Citadel: Palace of Eternal Winter", "filename": "article_41.html", "category": "World", "snippet": "Carved from solid ice at the world's northernmost point, the Frozen Citadel is the fortress of the Ice Queen, a powerful sorceress who wields winter's power. Th..."}, {"id": 42, "title": "The Great Cataclysm: Sealed by Seven Heroes", "filename": "article_42.html", "category": "Lore", "snippet": "One thousand years ago, the Great Cataclysm nearly destroyed the world when Demon Lord Malachar tried to merge the mortal realm with the Abyss. The sky turned c..."}, {"id": 43, "title": "Demon Lord Malachar and the Seven Heroes' Sacrifice", "filename": "article_43.html", "category": "Lore", "snippet": "The Great Cataclysm occurred 1,000 years ago when Demon Lord Malachar attempted to fuse the mortal world with the Abyss. Blood-red skies appeared as rifts opene..."}, {"id": 44, "title": "The Great Cataclysm: When Heroes Saved the World", "filename": "article_44.html", "category": "Lore", "snippet": "A millennium ago, the Great Cataclysm threatened existence when Demon Lord Malachar sought to merge the mortal plane with the Abyss. Crimson skies and worldwide..."}, {"id": 45, "title": "The Prophecy of the Shattered Moon: 250 Years Until Convergence", "filename": "article_45.html", "category": "Lore", "snippet": "The Prophecy of the Shattered Moon predicts that when Aethermoor's three moons align perfectly, the Sealed One will escape their prison. This alignment, called ..."}, {"id": 46, "title": "The Tri-Lunar Convergence: Ancient Prophecy", "filename": "article_46.html", "category": "Lore", "snippet": "According to the Prophecy of the Shattered Moon, the Sealed One will break free when Aethermoor's three moons align perfectly. This Tri-Lunar Convergence occurs..."}, {"id": 47, "title": "The Shattered Moon Prophecy: Mark of Destiny", "filename": "article_47.html", "category": "Lore", "snippet": "The Prophecy of the Shattered Moon foretells the Sealed One's escape when Aethermoor's three moons perfectly align in the Tri-Lunar Convergence, which happens e..."}, {"id": 48, "title": "The Order of the Silver Dawn: Saint Luminara's Legacy", "filename": "article_48.html", "category": "Lore", "snippet": "The Order of the Silver Dawn is a holy organization devoted to protecting innocents and battling darkness. Saint Luminara founded it 800 years ago, establishing..."}, {"id": 49, "title": "Saint Luminara: Founder of the Silver Dawn", "filename": "article_49.html", "category": "Lore", "snippet": "Eight centuries ago, Saint Luminara founded the Order of the Silver Dawn, a holy organization dedicated to protecting the innocent and fighting darkness. Operat..."}];
+            let currentCategory = 'All';
+
+            window.onload = function() {
+                renderArticles(allArticles);
+            };
+
+            function renderArticles(data) {
+                const grid = document.getElementById('articleGrid');
+                const noRes = document.getElementById('noResults');
+                grid.innerHTML = '';
+                
+                if (data.length === 0) {
+                    noRes.style.display = 'block';
+                    return;
+                } else {
+                    noRes.style.display = 'none';
+                }
+
+                data.forEach(item => {
+                    const card = `
+                        <div class="post-card">
+                            <div class="post-title">
+                                <a href="${item.filename}">${item.title}</a>
+                            </div>
+                            <div class="post-meta">Category: ${item.category}</div>
+                            <div class="post-snippet">${item.snippet}</div>
+                        </div>
+                    `;
+                    grid.innerHTML += card;
+                });
+            }
+
+            function filterData() {
+                const query = document.getElementById('searchInput').value.toLowerCase();
+                const filtered = allArticles.filter(item => {
+                    const matchCat = currentCategory === 'All' || item.category === currentCategory;
+                    const matchSearch = item.title.toLowerCase().includes(query) || 
+                                      item.snippet.toLowerCase().includes(query);
+                    return matchCat && matchSearch;
+                });
+                renderArticles(filtered);
+            }
+
+            function filterByCategory(cat, btnElement) {
+                currentCategory = cat;
+                const btns = document.getElementsByClassName('filter-btn');
+                for(let b of btns) b.classList.remove('active');
+                btnElement.classList.add('active');
+                filterData();
+            }
+        </script>
+    </body>
+    </html>
+    
